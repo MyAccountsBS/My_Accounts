@@ -42,13 +42,13 @@
 	/** Fetches every build file, then stores them all; any failure fails the whole install. */
 	async function precache() {
 		const requests = [
+			"assets/MigrationWizard-BGE8IYxb.js",
 			"assets/MigrationWizard-CzBVQIjH.css",
-			"assets/MigrationWizard-D5I1OL5x.js",
 			"assets/StatementImport-CEdIFw4a.css",
-			"assets/StatementImport-ChemC-Hv.js",
+			"assets/StatementImport-Crb_4LPJ.js",
 			"assets/browser-B7RwUL_M.js",
-			"assets/index-BxfXy6w1.css",
-			"assets/index-CEk_jnzp.js",
+			"assets/index-B4CtYmHN.css",
+			"assets/index-DI4etwfU.js",
 			"assets/readXlsxFileUniversal-CCBCyeCH.js",
 			"assets/universal-By1pqaKJ.js",
 			"icons/apple-touch-icon.png",
@@ -63,11 +63,11 @@
 			if (!response.ok) throw new TypeError("Precache request failed");
 			return cleanPrecacheResponse(response);
 		}));
-		const cache = await caches.open("myacc-2bdb537642e8b7da");
+		const cache = await caches.open("myacc-ad7d1adfa73a04c1");
 		try {
 			await Promise.all(requests.map((request, i) => cache.put(request, responses[i])));
 		} catch (err) {
-			await caches.delete("myacc-2bdb537642e8b7da");
+			await caches.delete("myacc-ad7d1adfa73a04c1");
 			throw err;
 		}
 	}
@@ -75,14 +75,14 @@
 		event.waitUntil(precache());
 	});
 	self.addEventListener("activate", (event) => {
-		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-2bdb537642e8b7da").map((key) => caches.delete(key)))));
+		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-ad7d1adfa73a04c1").map((key) => caches.delete(key)))));
 	});
 	self.addEventListener("fetch", (event) => {
 		const request = event.request;
 		const response = handleRequest(request, {
 			scope: self.registration.scope,
 			origin: self.location.origin,
-			matchCache: (url) => caches.match(url, { cacheName: "myacc-2bdb537642e8b7da" }),
+			matchCache: (url) => caches.match(url, { cacheName: "myacc-ad7d1adfa73a04c1" }),
 			fetch: () => fetch(request)
 		});
 		if (response) event.respondWith(response);
