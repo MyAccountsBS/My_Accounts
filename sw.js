@@ -42,13 +42,16 @@
 	/** Fetches every build file, then stores them all; any failure fails the whole install. */
 	async function precache() {
 		const requests = [
-			"assets/MigrationWizard-BGE8IYxb.js",
+			"assets/MigrationWizard-BCf_H-q6.js",
 			"assets/MigrationWizard-CzBVQIjH.css",
+			"assets/QuickMigration-BJaI_21V.css",
+			"assets/QuickMigration-BQhRkty4.js",
 			"assets/StatementImport-CEdIFw4a.css",
-			"assets/StatementImport-Crb_4LPJ.js",
+			"assets/StatementImport-MqBPELyD.js",
 			"assets/browser-B7RwUL_M.js",
 			"assets/index-B4CtYmHN.css",
-			"assets/index-DI4etwfU.js",
+			"assets/index-CLbo0HjS.js",
+			"assets/migrate-Cvg-xaVE.js",
 			"assets/readXlsxFileUniversal-CCBCyeCH.js",
 			"assets/universal-By1pqaKJ.js",
 			"icons/apple-touch-icon.png",
@@ -63,11 +66,11 @@
 			if (!response.ok) throw new TypeError("Precache request failed");
 			return cleanPrecacheResponse(response);
 		}));
-		const cache = await caches.open("myacc-ad7d1adfa73a04c1");
+		const cache = await caches.open("myacc-60de97a7777bcd5d");
 		try {
 			await Promise.all(requests.map((request, i) => cache.put(request, responses[i])));
 		} catch (err) {
-			await caches.delete("myacc-ad7d1adfa73a04c1");
+			await caches.delete("myacc-60de97a7777bcd5d");
 			throw err;
 		}
 	}
@@ -75,14 +78,14 @@
 		event.waitUntil(precache());
 	});
 	self.addEventListener("activate", (event) => {
-		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-ad7d1adfa73a04c1").map((key) => caches.delete(key)))));
+		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-60de97a7777bcd5d").map((key) => caches.delete(key)))));
 	});
 	self.addEventListener("fetch", (event) => {
 		const request = event.request;
 		const response = handleRequest(request, {
 			scope: self.registration.scope,
 			origin: self.location.origin,
-			matchCache: (url) => caches.match(url, { cacheName: "myacc-ad7d1adfa73a04c1" }),
+			matchCache: (url) => caches.match(url, { cacheName: "myacc-60de97a7777bcd5d" }),
 			fetch: () => fetch(request)
 		});
 		if (response) event.respondWith(response);
