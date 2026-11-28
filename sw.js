@@ -42,22 +42,20 @@
 	/** Fetches every build file, then stores them all; any failure fails the whole install. */
 	async function precache() {
 		const requests = [
+			"assets/MigrationWizard-C9LG_O8R.js",
 			"assets/MigrationWizard-CzBVQIjH.css",
-			"assets/MigrationWizard-DYXK4eW3.js",
 			"assets/QuickMigration-BJaI_21V.css",
-			"assets/QuickMigration-KABOtiUD.js",
-			"assets/StatementImport-Du4vkTEd.css",
-			"assets/StatementImport-teITl_-v.js",
-			"assets/browser-B7RwUL_M.js",
-			"assets/extract-DisAYBzq.js",
-			"assets/index-BZYDOXrf.js",
-			"assets/index-kMBJmi1O.css",
-			"assets/migrate-Cm0X3GJT.js",
+			"assets/QuickMigration-Bt68RiwE.js",
+			"assets/StatementImport-BPlpPOXH.css",
+			"assets/StatementImport-Bdp49rVm.js",
+			"assets/extract-hD5huJVH.js",
+			"assets/index-CHWTtvX3.js",
+			"assets/index-CpcJQiF0.css",
+			"assets/migrate-B9LaElOD.js",
 			"assets/pdf-BtDmaPWW.js",
 			"assets/pdf.worker-2JLC0YU_.js",
 			"assets/pdf.worker-BFJULut3.js",
-			"assets/readXlsxFileUniversal-CCBCyeCH.js",
-			"assets/universal-By1pqaKJ.js",
+			"assets/universal-BXDi-59B.js",
 			"icons/apple-touch-icon.png",
 			"icons/icon-192.png",
 			"icons/icon-512-maskable.png",
@@ -70,11 +68,11 @@
 			if (!response.ok) throw new TypeError("Precache request failed");
 			return cleanPrecacheResponse(response);
 		}));
-		const cache = await caches.open("myacc-0874fd13d37890da");
+		const cache = await caches.open("myacc-621b588cd68be7dd");
 		try {
 			await Promise.all(requests.map((request, i) => cache.put(request, responses[i])));
 		} catch (err) {
-			await caches.delete("myacc-0874fd13d37890da");
+			await caches.delete("myacc-621b588cd68be7dd");
 			throw err;
 		}
 	}
@@ -82,14 +80,14 @@
 		event.waitUntil(precache());
 	});
 	self.addEventListener("activate", (event) => {
-		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-0874fd13d37890da").map((key) => caches.delete(key)))));
+		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-621b588cd68be7dd").map((key) => caches.delete(key)))));
 	});
 	self.addEventListener("fetch", (event) => {
 		const request = event.request;
 		const response = handleRequest(request, {
 			scope: self.registration.scope,
 			origin: self.location.origin,
-			matchCache: (url) => caches.match(url, { cacheName: "myacc-0874fd13d37890da" }),
+			matchCache: (url) => caches.match(url, { cacheName: "myacc-621b588cd68be7dd" }),
 			fetch: () => fetch(request)
 		});
 		if (response) event.respondWith(response);
