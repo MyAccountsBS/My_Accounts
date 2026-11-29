@@ -42,20 +42,20 @@
 	/** Fetches every build file, then stores them all; any failure fails the whole install. */
 	async function precache() {
 		const requests = [
-			"assets/MigrationWizard-BAPYpUl-.js",
 			"assets/MigrationWizard-CzBVQIjH.css",
-			"assets/QuickMigration-9xzEdHi9.js",
+			"assets/MigrationWizard-DzoMPLV2.js",
 			"assets/QuickMigration-BJaI_21V.css",
+			"assets/QuickMigration-ZX0bIHx5.js",
 			"assets/StatementImport-BPlpPOXH.css",
-			"assets/StatementImport-CeT3hm7D.js",
-			"assets/extract-D_LvZvbA.js",
-			"assets/index-CeEfynUT.css",
-			"assets/index-lOeTTNrL.js",
-			"assets/migrate-Cyb1e8Q-.js",
+			"assets/StatementImport-CD0qMKd_.js",
+			"assets/extract-ChDc0beD.js",
+			"assets/index-AcJDTH8F.js",
+			"assets/index-DNofb3JQ.css",
+			"assets/migrate-DJ4MvTUw.js",
 			"assets/pdf-BtDmaPWW.js",
 			"assets/pdf.worker-2JLC0YU_.js",
 			"assets/pdf.worker-BFJULut3.js",
-			"assets/universal-ZTfy0Ejd.js",
+			"assets/universal-CbinFgq8.js",
 			"icons/apple-touch-icon.png",
 			"icons/icon-192.png",
 			"icons/icon-512-maskable.png",
@@ -68,11 +68,11 @@
 			if (!response.ok) throw new TypeError("Precache request failed");
 			return cleanPrecacheResponse(response);
 		}));
-		const cache = await caches.open("myacc-79b8f3055865d4d1");
+		const cache = await caches.open("myacc-a5af3d8c7a601f79");
 		try {
 			await Promise.all(requests.map((request, i) => cache.put(request, responses[i])));
 		} catch (err) {
-			await caches.delete("myacc-79b8f3055865d4d1");
+			await caches.delete("myacc-a5af3d8c7a601f79");
 			throw err;
 		}
 	}
@@ -80,14 +80,14 @@
 		event.waitUntil(precache());
 	});
 	self.addEventListener("activate", (event) => {
-		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-79b8f3055865d4d1").map((key) => caches.delete(key)))));
+		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-a5af3d8c7a601f79").map((key) => caches.delete(key)))));
 	});
 	self.addEventListener("fetch", (event) => {
 		const request = event.request;
 		const response = handleRequest(request, {
 			scope: self.registration.scope,
 			origin: self.location.origin,
-			matchCache: (url) => caches.match(url, { cacheName: "myacc-79b8f3055865d4d1" }),
+			matchCache: (url) => caches.match(url, { cacheName: "myacc-a5af3d8c7a601f79" }),
 			fetch: () => fetch(request)
 		});
 		if (response) event.respondWith(response);
