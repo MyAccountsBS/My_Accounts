@@ -42,20 +42,20 @@
 	/** Fetches every build file, then stores them all; any failure fails the whole install. */
 	async function precache() {
 		const requests = [
-			"assets/MigrationWizard-CsYd48P6.js",
 			"assets/MigrationWizard-CzBVQIjH.css",
+			"assets/MigrationWizard-blZOtcm0.js",
 			"assets/QuickMigration-BJaI_21V.css",
-			"assets/QuickMigration-DS7JHpq9.js",
-			"assets/StatementImport-BLNaXI58.js",
+			"assets/QuickMigration-Qsjzl3I5.js",
 			"assets/StatementImport-BPlpPOXH.css",
-			"assets/extract-qgo3BhUU.js",
+			"assets/StatementImport-BnhFpNJZ.js",
+			"assets/extract-R53O6Oqm.js",
+			"assets/index-CSBVk34C.js",
 			"assets/index-HPqEwnon.css",
-			"assets/index-f5qqVOfC.js",
-			"assets/migrate-eAff4mB2.js",
+			"assets/migrate-Drhr7otA.js",
 			"assets/pdf-BtDmaPWW.js",
 			"assets/pdf.worker-2JLC0YU_.js",
 			"assets/pdf.worker-BFJULut3.js",
-			"assets/universal-ZqOWwSpG.js",
+			"assets/universal-C2vCPUN1.js",
 			"icons/apple-touch-icon.png",
 			"icons/icon-192.png",
 			"icons/icon-512-maskable.png",
@@ -68,11 +68,11 @@
 			if (!response.ok) throw new TypeError("Precache request failed");
 			return cleanPrecacheResponse(response);
 		}));
-		const cache = await caches.open("myacc-40ec11375910268b");
+		const cache = await caches.open("myacc-8bc2383ca7d822d8");
 		try {
 			await Promise.all(requests.map((request, i) => cache.put(request, responses[i])));
 		} catch (err) {
-			await caches.delete("myacc-40ec11375910268b");
+			await caches.delete("myacc-8bc2383ca7d822d8");
 			throw err;
 		}
 	}
@@ -80,14 +80,14 @@
 		event.waitUntil(precache());
 	});
 	self.addEventListener("activate", (event) => {
-		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-40ec11375910268b").map((key) => caches.delete(key)))));
+		event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== "myacc-8bc2383ca7d822d8").map((key) => caches.delete(key)))));
 	});
 	self.addEventListener("fetch", (event) => {
 		const request = event.request;
 		const response = handleRequest(request, {
 			scope: self.registration.scope,
 			origin: self.location.origin,
-			matchCache: (url) => caches.match(url, { cacheName: "myacc-40ec11375910268b" }),
+			matchCache: (url) => caches.match(url, { cacheName: "myacc-8bc2383ca7d822d8" }),
 			fetch: () => fetch(request)
 		});
 		if (response) event.respondWith(response);
